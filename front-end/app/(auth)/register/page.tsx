@@ -44,7 +44,7 @@ export default function RegisterPage() {
         return;
       }
 
-      router.replace("/");
+      router.replace("/dashboard");
       router.refresh();
     } catch {
       setError("Erreur de connexion au serveur.");
@@ -56,7 +56,7 @@ export default function RegisterPage() {
   return (
     <main className="login-page register-page">
       <section className="login-panel">
-        <Link href="/" aria-label="Accueil">
+        <Link href="/dashboard" aria-label="Accueil">
           <Image
             src="/images/logo.svg"
             alt="Abricot"

@@ -1,15 +1,22 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-export default function LoginLayout({
+export const metadata: Metadata = {
+  title: {
+    default: "Abricot – Gestion de projets",
+    template: "%s | Abricot",
+  },
+  description: "Abricot : gérez vos projets et vos tâches en équipe.",
+};
+
+export default function RootLayout({
   children,
 }: {
   children: ReactNode;
 }) {
   return (
-    <html>
-      <body>
-       {children}
-      </body>
+    <html lang="fr">
+      <body>{children}</body>
     </html>
-  )
+  );
 }
