@@ -2,6 +2,28 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+### Configuration des variables d'environnement
+
+Avant de lancer le front-end, créez un fichier `.env` à la racine du projet Next.js (au même niveau que `package.json`) avec le contenu suivant :
+
+```dotenv
+BACKEND_URL=http://localhost:8000
+GEMINI_API_KEY="mettez votre clé Gemini"
+```
+
+| Variable | Rôle |
+| --- | --- |
+| `BACKEND_URL` | Adresse de l'API back-end (Express). Par défaut, le back tourne sur le port 8000. |
+| `GEMINI_API_KEY` | Clé de l'API Gemini, utilisée pour générer des tâches avec l'IA. Vous pouvez en créer une sur [Google AI Studio](https://aistudio.google.com/apikey). |
+
+> ⚠️ Ne publiez jamais ce fichier : il contient une clé secrète. Vérifiez que `.env` figure bien dans le `.gitignore`.
+>
+> Ces variables ne sont lues que côté serveur (pas de préfixe `NEXT_PUBLIC_`) : la clé Gemini n'est jamais envoyée au navigateur.
+
+Si vous modifiez le fichier `.env` alors que le serveur tourne, redémarrez-le pour que les changements soient pris en compte.
+
+### Lancer le serveur de développement
+
 First, run the development server:
 
 ```bash
