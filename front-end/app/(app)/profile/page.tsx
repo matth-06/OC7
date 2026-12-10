@@ -82,8 +82,8 @@ function ProfileForm({ user }: { user: CurrentUser }) {
         return;
       }
 
-      router.replace("/login");
-      router.refresh();
+      // Rechargement complet : vide l'utilisateur gardé en mémoire côté client
+      window.location.replace("/login");
     } catch {
       setLogoutError("Impossible de contacter le serveur.");
     } finally {
@@ -195,7 +195,7 @@ export default function ProfilePage() {
             {error || "Impossible de charger votre compte."}
           </p>
         ) : (
-          <ProfileForm user={user} />
+          <ProfileForm key={user.id} user={user} />
         )}
       </div>
     </div>

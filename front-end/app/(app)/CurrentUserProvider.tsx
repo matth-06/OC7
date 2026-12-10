@@ -21,14 +21,24 @@ const CurrentUserContext = createContext<CurrentUserContextValue | null>(null);
  */
 export function CurrentUserProvider({ children }: { children: ReactNode }) {
   const { data, loading, error } = useApi<{ user: CurrentUser }>("/api/profile");
-  const [patch, setPatch] = useState<Partial<CurrentUser>>({});
+  // Le patch est rattaché à l'id de l'utilisateur pour ne jamais "fuir" sur un autre compte
+  const [patch, setPatch] = useState<{ userId: string; values: Partial<CurrentUser> } | null>(null);
 
   const value = useMemo<CurrentUserContextValue>(
     () => ({
-      user: data?.user ? { ...data.user, ...patch } : null,
+      user: data?.user
+        ? { ...data.user, ...(patch?.userId === data.user.id ? patch.values : {}) }
+        : null,
       loading,
       error,
-      updateUser: (next) => setPatch((prev) => ({ ...prev, ...next })),
+      updateUser: (next) => {
+        const userId = data?.user?.id;
+        if (!userId) return;
+        setPatch((prev) => ({
+          userId,
+          values: { ...(prev?.userId === userId ? prev.values : {}), ...next },
+        }));
+      },
     }),
     [data, patch, loading, error]
   );

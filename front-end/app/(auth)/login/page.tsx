@@ -2,13 +2,11 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import "./login.css";
 
 export default function LoginPage() {
-  const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -38,8 +36,8 @@ export default function LoginPage() {
         return;
       }
 
-      router.replace("/dashboard");
-      router.refresh();
+      // Rechargement complet : on repart d'un état client vierge pour le nouvel utilisateur
+      window.location.replace("/dashboard");
     } catch {
       setError("Erreur de connexion au serveur.");
     } finally {
