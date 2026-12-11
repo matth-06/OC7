@@ -322,7 +322,7 @@ export const updateProfile = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { name, email }: UpdateProfileRequest = req.body;
+    const { name, email, password }: UpdateProfileRequest = req.body;
     const authReq = req as AuthRequest;
 
     if (!authReq.user) {
@@ -331,7 +331,7 @@ export const updateProfile = async (
     }
 
     // Validation des données
-    const validationErrors = validateUpdateProfileData({ name, email });
+    const validationErrors = validateUpdateProfileData({ name, email, password });
     if (validationErrors.length > 0) {
       sendValidationError(
         res,
@@ -365,6 +365,9 @@ export const updateProfile = async (
     }
     if (email !== undefined) {
       updateData.email = email.toLowerCase();
+    }
+    if (password !== undefined) {
+      updateData.password = await bcrypt.hash(password, 12);
     }
 
     // Mettre à jour l'utilisateur

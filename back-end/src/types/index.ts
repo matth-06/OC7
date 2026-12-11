@@ -34,6 +34,7 @@ export interface LoginRequest {
 export interface UpdateProfileRequest {
   name?: string;
   email?: string;
+  password?: string;
 }
 
 export interface UpdatePasswordRequest {

@@ -106,8 +106,18 @@ export const validateLoginData = (data: {
 export const validateUpdateProfileData = (data: {
   name?: string;
   email?: string;
+  password?: string;
 }): ValidationError[] => {
   const errors: ValidationError[] = [];
+
+  // Validation du nouveau mot de passe si fourni
+  if (data.password !== undefined && !isValidPassword(data.password)) {
+    errors.push({
+      field: "password",
+      message:
+        "Le mot de passe doit contenir au moins 8 caractères, une lettre majuscule, une lettre minuscule et un chiffre",
+    });
+  }
 
   // Validation de l'email si fourni
   if (data.email !== undefined) {

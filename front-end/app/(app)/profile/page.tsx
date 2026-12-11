@@ -7,6 +7,23 @@ import "./profile.css";
 
 type Feedback = { type: "success" | "error"; text: string } | null;
 
+type ApiResult = { message?: string; data?: { errors?: { message?: string }[] } };
+
+/** Renvoie le message d'erreur le plus précis (erreur de validation si présente). */
+function errorMessage(result: ApiResult, fallback: string) {
+  return result.data?.errors?.[0]?.message ?? result.message ?? fallback;
+}
+
+async function sendJson(url: string, body: unknown) {
+  const response = await fetch(url, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const result = (await response.json().catch(() => ({}))) as ApiResult;
+  return { ok: response.ok, result };
+}
+
 /* Le back-end stocke un seul champ `name` : « Prénom Nom ». */
 function splitName(name: string) {
   const [firstName = "", ...rest] = name.trim().split(/\s+/);
@@ -38,22 +55,16 @@ function ProfileForm({ user }: { user: CurrentUser }) {
     const name = `${firstName.trim()} ${lastName.trim()}`.trim();
 
     try {
-      const response = await fetch("/api/profile", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email: email.trim(),
-          // Le mot de passe n'est envoyé que s'il a été saisi
-          ...(password ? { password } : {}),
-        }),
+      const profile = await sendJson("/api/profile", {
+        name,
+        email: email.trim(),
+        // Le mot de passe n'est envoyé que s'il a été saisi
+        ...(password ? { password } : {}),
       });
-      const result = (await response.json().catch(() => ({}))) as { message?: string };
-
-      if (!response.ok) {
+      if (!profile.ok) {
         setFeedback({
           type: "error",
-          text: result.message ?? "La modification a échoué. Veuillez réessayer.",
+          text: errorMessage(profile.result, "La modification a échoué. Veuillez réessayer."),
         });
         return;
       }
