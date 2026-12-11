@@ -1,0 +1,223 @@
+/* Page 404 – reprend les couleurs et composants du reste de l'application */
+
+.nf-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto; /* la page de connexion bloque le scroll du body */
+  width: 100%;
+  background: #fff;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Header */
+
+.nf-header {
+  display: flex;
+  align-items: center;
+  height: 65px;
+  flex-shrink: 0;
+  padding: 0 330px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.nf-logo {
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.nf-logo img {
+  display: block;
+  width: 100px;
+  height: auto;
+}
+
+.nf-logo:focus-visible {
+  outline: 2px solid #e85b0b;
+  outline-offset: 4px;
+}
+
+/* Contenu */
+
+.nf-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  box-sizing: border-box;
+  background: #f7f8fa;
+}
+
+.nf-card {
+  width: 100%;
+  max-width: 560px;
+  border: 1px solid #ececf0;
+  border-radius: 8px;
+  background: #fff;
+  padding: 40px 38px 36px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.nf-code {
+  margin: 0;
+  color: #e85b0b;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.nf-title {
+  margin: 16px 0 0;
+  color: #e85b0b;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.nf-text {
+  margin: 14px 0 0;
+  color: #7a7a85;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Instructions */
+
+.nf-help {
+  margin-top: 28px;
+  padding: 20px 22px;
+  border-radius: 8px;
+  background: #fff0e8;
+  text-align: left;
+}
+
+.nf-help-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+}
+
+.nf-steps {
+  margin: 0;
+  padding-left: 20px;
+  color: #3b3b45;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.nf-steps li + li {
+  margin-top: 6px;
+}
+
+.nf-steps li::marker {
+  color: #e85b0b;
+  font-weight: 700;
+}
+
+/* Boutons */
+
+.nf-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nf-btn:focus-visible {
+  outline: 2px solid #e85b0b;
+  outline-offset: 2px;
+}
+
+.nf-btn-dark {
+  border: 0;
+  background: #1f1f1f;
+  color: #fff;
+}
+.nf-btn-dark:hover { background: #e85b0b; }
+
+.nf-btn-outline {
+  border: 1px solid #e85b0b;
+  background: #fff;
+  color: #e85b0b;
+}
+.nf-btn-outline:hover { background: #fff0e8; }
+
+/* Footer */
+
+.nf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 43px;
+  flex-shrink: 0;
+  padding: 0 330px;
+  box-sizing: border-box;
+  border-top: 1px solid #e8e8e8;
+}
+
+.nf-footer img {
+  display: block;
+  width: 70px;
+  height: auto;
+}
+
+.nf-copyright {
+  margin: 0;
+  color: #222;
+  font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+  .nf-header,
+  .nf-footer {
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nf-header,
+  .nf-footer {
+    padding: 0 12px;
+  }
+
+  .nf-card {
+    padding: 28px 20px;
+  }
+
+  .nf-code {
+    font-size: 56px;
+  }
+
+  .nf-title {
+    font-size: 26px;
+  }
+
+  .nf-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
